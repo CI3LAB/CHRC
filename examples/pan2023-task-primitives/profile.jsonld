@@ -3,10 +3,12 @@
     "@vocab": "https://hzhengrd.github.io/CHRC/vocab/chrc#",
     "schema": "http://schema.org/",
     "id": "@id",
+    "type": "@type",
     "name": "schema:name",
     "creators": "schema:creator"
   },
   "id": "https://hzhengrd.github.io/CHRC/examples/pan2023-task-primitives/profile",
+  "type": "ResourceProfile",
   "name": "Multi-granularity task-primitive learning from construction videos",
   "creators": [
     { "name": "Pan and Yu", "role": "authors" }

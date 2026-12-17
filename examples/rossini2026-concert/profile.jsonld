@@ -3,10 +3,12 @@
     "@vocab": "https://hzhengrd.github.io/CHRC/vocab/chrc#",
     "schema": "http://schema.org/",
     "id": "@id",
+    "type": "@type",
     "name": "schema:name",
     "creators": "schema:creator"
   },
   "id": "https://hzhengrd.github.io/CHRC/examples/rossini2026-concert/profile",
+  "type": "ResourceProfile",
   "name": "CONCERT modular reconfigurable construction robot (module descriptions and meshes)",
   "creators": [
     { "name": "Rossini et al.", "role": "authors" }

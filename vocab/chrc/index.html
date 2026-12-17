@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHRC Vocabulary (https://hzhengrd.github.io/CHRC/vocab/chrc#)</title>
+<link rel="alternate" type="text/turtle" href="../chrc.ttl">
+<link rel="alternate" type="application/ld+json" href="../context.jsonld">
+<style>
+  :root { --ink:#1b1b1b; --muted:#6e6e6e; --line:#e5e7eb; --bg:#fafafa; --card:#fff; --accent:#2c88ba; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.55; }
+  header { padding:2.4rem 1.5rem 1.8rem; text-align:center; border-bottom:1px solid var(--line); background:#fff; }
+  header h1 { margin:0 0 .4rem; font-size:1.5rem; font-weight:650; }
+  header .sub { margin:0 auto; max-width:46rem; color:var(--muted); font-size:.92rem; }
+  header .links { margin-top:1rem; font-size:.88rem; }
+  header .links a { color:var(--accent); text-decoration:none; margin:0 .55rem; }
+  header .links a:hover { text-decoration:underline; }
+  main { max-width:56rem; margin:0 auto; padding:2rem 1.5rem 4rem; }
+  h2 { font-size:1.15rem; margin:2rem 0 .8rem; padding-bottom:.4rem; border-bottom:1px solid var(--line); }
+  .term { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:.75rem 1rem; margin-bottom:.6rem; }
+  .term:target { border-color:var(--accent); box-shadow:0 0 0 2px rgba(44,136,186,.15); }
+  .tname { display:flex; align-items:baseline; justify-content:space-between; gap:.5rem; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.86em; background:#f4f4f5; padding:.08rem .32rem; border-radius:4px; }
+  .kind { font-size:.75rem; color:var(--muted); }
+  .meta { font-size:.82rem; color:var(--muted); margin-top:.25rem; }
+  .desc { font-size:.88rem; margin:.35rem 0 0; }
+  footer { border-top:1px solid var(--line); padding:1.4rem 1.5rem; text-align:center; color:var(--muted); font-size:.84rem; background:#fff; }
+</style>
+</head>
+<body>
+<header>
+  <h1>CHRC Vocabulary</h1>
+  <p class="sub">Reference vocabulary for describing construction human–robot collaboration (CHRC) data resources under the H/R/T/E taxonomy. Namespace IRI: <code>https://hzhengrd.github.io/CHRC/vocab/chrc#</code></p>
+  <div class="links">
+    <a href="../chrc.ttl">Download Turtle (<code>chrc.ttl</code>)</a>
+    <a href="../context.jsonld">JSON-LD <code>@context</code></a>
+    <a href="../../">CHRC Home</a>
+    <a href="https://github.com/hzhengrd/CHRC">GitHub Repository</a>
+  </div>
+</header>
+<main>
+  <h2>Classes (18)</h2>
+  <div class="term" id="CollaborativeEpisode"><div class="tname"><code>chrc:CollaborativeEpisode</code> <span class="kind">owl:Class</span></div><div class="meta">subClassOf <code>prov:Activity</code></div><p class="desc">A temporally bounded segment of construction work with specified human and robot participants, a focal task, and an environmental context.</p></div>
+<div class="term" id="Human"><div class="tname"><code>chrc:Human</code> <span class="kind">owl:Class</span></div><div class="meta">subClassOf <code>prov:Agent</code></div></div>
+<div class="term" id="Robot"><div class="tname"><code>chrc:Robot</code> <span class="kind">owl:Class</span></div><div class="meta">subClassOf <code>prov:Agent</code></div></div>
+<div class="term" id="Task"><div class="tname"><code>chrc:Task</code> <span class="kind">owl:Class</span></div><div class="meta">subClassOf <code>prov:Entity</code></div></div>
+<div class="term" id="WorkObject"><div class="tname"><code>chrc:WorkObject</code> <span class="kind">owl:Class</span></div><div class="meta">subClassOf <code>prov:Entity</code></div><p class="desc">A focal work-object of a task (material, component, tool, or work product). Work-objects are task information under the H/R/T/E taxonomy, not a fifth top-level referent; they are linked from a task via chrc:workObject.</p></div>
+<div class="term" id="Environment"><div class="tname"><code>chrc:Environment</code> <span class="kind">owl:Class</span></div><div class="meta">subClassOf <code>prov:Entity</code></div></div>
+<div class="term" id="Observation"><div class="tname"><code>chrc:Observation</code> <span class="kind">owl:Class</span></div><p class="desc">A recorded value, label, or state about a referent, with spatial reference, temporal reference, and provenance.</p></div>
+<div class="term" id="ResourceProfile"><div class="tname"><code>chrc:ResourceProfile</code> <span class="kind">owl:Class</span></div><p class="desc">A machine-readable description of a CHRC data resource: identity, H/R/T/E coverage, scale, instantiation, provenance, and access.</p></div>
+<div class="term" id="BenchmarkContract"><div class="tname"><code>chrc:BenchmarkContract</code> <span class="kind">owl:Class</span></div><p class="desc">A machine-readable evaluation specification defining eligible resources, held-out H/R/T/E conditions, inputs, outputs, and task and interaction metrics.</p></div>
+<div class="term" id="Relation"><div class="tname"><code>chrc:Relation</code> <span class="kind">owl:Class</span></div><div class="meta">subClassOf <code>prov:Activity</code></div><p class="desc">A typed, time-bounded relation between referents in a collaborative episode. The relation vocabulary is open; the subclasses below are illustrative examples.</p></div>
+<div class="term" id="Commands"><div class="tname"><code>chrc:Commands</code> <span class="kind">owl:Class</span></div><div class="meta">subClassOf <code>chrc:Relation</code></div></div>
+<div class="term" id="ActsOn"><div class="tname"><code>chrc:ActsOn</code> <span class="kind">owl:Class</span></div><div class="meta">subClassOf <code>chrc:Relation</code></div></div>
+<div class="term" id="ConstrainedBy"><div class="tname"><code>chrc:ConstrainedBy</code> <span class="kind">owl:Class</span></div><div class="meta">subClassOf <code>chrc:Relation</code></div></div>
+<div class="term" id="CoordinatesWith"><div class="tname"><code>chrc:CoordinatesWith</code> <span class="kind">owl:Class</span></div><div class="meta">subClassOf <code>chrc:Relation</code></div></div>
+<div class="term" id="CoManipulates"><div class="tname"><code>chrc:CoManipulates</code> <span class="kind">owl:Class</span></div><div class="meta">subClassOf <code>chrc:Relation</code></div></div>
+<div class="term" id="Fastens"><div class="tname"><code>chrc:Fastens</code> <span class="kind">owl:Class</span></div><div class="meta">subClassOf <code>chrc:Relation</code></div></div>
+<div class="term" id="Holds"><div class="tname"><code>chrc:Holds</code> <span class="kind">owl:Class</span></div><div class="meta">subClassOf <code>chrc:Relation</code></div></div>
+<div class="term" id="AlignedTo"><div class="tname"><code>chrc:AlignedTo</code> <span class="kind">owl:Class</span></div><div class="meta">subClassOf <code>chrc:Relation</code></div></div>
+  <h2>Object Properties (28)</h2>
+  <div class="term" id="focalTask"><div class="tname"><code>chrc:focalTask</code> <span class="kind">owl:ObjectProperty</span></div><div class="meta">domain <code>chrc:CollaborativeEpisode</code> · range <code>chrc:Task</code></div></div>
+<div class="term" id="environmentConfig"><div class="tname"><code>chrc:environmentConfig</code> <span class="kind">owl:ObjectProperty</span></div><div class="meta">domain <code>chrc:CollaborativeEpisode</code> · range <code>chrc:Environment</code></div></div>
+<div class="term" id="workObject"><div class="tname"><code>chrc:workObject</code> <span class="kind">owl:ObjectProperty</span></div><div class="meta">domain <code>chrc:Task</code> · range <code>chrc:WorkObject</code></div></div>
+<div class="term" id="specification"><div class="tname"><code>chrc:specification</code> <span class="kind">owl:ObjectProperty</span></div><p class="desc">Goal, requirements, success criteria, or constraints of a task.</p></div>
+<div class="term" id="pose"><div class="tname"><code>chrc:pose</code> <span class="kind">owl:ObjectProperty</span></div></div>
+<div class="term" id="geometricStructure"><div class="tname"><code>chrc:geometricStructure</code> <span class="kind">owl:ObjectProperty</span></div></div>
+<div class="term" id="from"><div class="tname"><code>chrc:from</code> <span class="kind">owl:ObjectProperty</span></div></div>
+<div class="term" id="to"><div class="tname"><code>chrc:to</code> <span class="kind">owl:ObjectProperty</span></div></div>
+<div class="term" id="of"><div class="tname"><code>chrc:of</code> <span class="kind">owl:ObjectProperty</span></div><p class="desc">The referent an observation is about.</p></div>
+<div class="term" id="responsibleAgent"><div class="tname"><code>chrc:responsibleAgent</code> <span class="kind">owl:ObjectProperty</span></div></div>
+<div class="term" id="hrteCoverage"><div class="tname"><code>chrc:hrteCoverage</code> <span class="kind">owl:ObjectProperty</span></div><p class="desc">H/R/T/E coverage of a resource profile (human, robot, task, environment).</p></div>
+<div class="term" id="crossReferentRelations"><div class="tname"><code>chrc:crossReferentRelations</code> <span class="kind">owl:ObjectProperty</span></div></div>
+<div class="term" id="scale"><div class="tname"><code>chrc:scale</code> <span class="kind">owl:ObjectProperty</span></div></div>
+<div class="term" id="instantiation"><div class="tname"><code>chrc:instantiation</code> <span class="kind">owl:ObjectProperty</span></div></div>
+<div class="term" id="provenance"><div class="tname"><code>chrc:provenance</code> <span class="kind">owl:ObjectProperty</span></div></div>
+<div class="term" id="access"><div class="tname"><code>chrc:access</code> <span class="kind">owl:ObjectProperty</span></div></div>
+<div class="term" id="capabilityAndRole"><div class="tname"><code>chrc:capabilityAndRole</code> <span class="kind">owl:ObjectProperty</span></div></div>
+<div class="term" id="physicalState"><div class="tname"><code>chrc:physicalState</code> <span class="kind">owl:ObjectProperty</span></div></div>
+<div class="term" id="action"><div class="tname"><code>chrc:action</code> <span class="kind">owl:ObjectProperty</span></div></div>
+<div class="term" id="intent"><div class="tname"><code>chrc:intent</code> <span class="kind">owl:ObjectProperty</span></div></div>
+<div class="term" id="internalState"><div class="tname"><code>chrc:internalState</code> <span class="kind">owl:ObjectProperty</span></div></div>
+<div class="term" id="capabilityAndConfiguration"><div class="tname"><code>chrc:capabilityAndConfiguration</code> <span class="kind">owl:ObjectProperty</span></div></div>
+<div class="term" id="structure"><div class="tname"><code>chrc:structure</code> <span class="kind">owl:ObjectProperty</span></div></div>
+<div class="term" id="allocation"><div class="tname"><code>chrc:allocation</code> <span class="kind">owl:ObjectProperty</span></div></div>
+<div class="term" id="workObjectState"><div class="tname"><code>chrc:workObjectState</code> <span class="kind">owl:ObjectProperty</span></div></div>
+<div class="term" id="execution"><div class="tname"><code>chrc:execution</code> <span class="kind">owl:ObjectProperty</span></div></div>
+<div class="term" id="semanticContent"><div class="tname"><code>chrc:semanticContent</code> <span class="kind">owl:ObjectProperty</span></div></div>
+<div class="term" id="operatingConditions"><div class="tname"><code>chrc:operatingConditions</code> <span class="kind">owl:ObjectProperty</span></div></div>
+  <h2>Datatype Properties (18)</h2>
+  <div class="term" id="episodeId"><div class="tname"><code>chrc:episodeId</code> <span class="kind">owl:DatatypeProperty</span></div></div>
+<div class="term" id="role"><div class="tname"><code>chrc:role</code> <span class="kind">owl:DatatypeProperty</span></div></div>
+<div class="term" id="embodiment"><div class="tname"><code>chrc:embodiment</code> <span class="kind">owl:DatatypeProperty</span></div></div>
+<div class="term" id="spatialReference"><div class="tname"><code>chrc:spatialReference</code> <span class="kind">owl:DatatypeProperty</span></div></div>
+<div class="term" id="temporalReference"><div class="tname"><code>chrc:temporalReference</code> <span class="kind">owl:DatatypeProperty</span></div></div>
+<div class="term" id="uncertainty"><div class="tname"><code>chrc:uncertainty</code> <span class="kind">owl:DatatypeProperty</span></div></div>
+<div class="term" id="encodingMethod"><div class="tname"><code>chrc:encodingMethod</code> <span class="kind">owl:DatatypeProperty</span></div></div>
+<div class="term" id="recordBasis"><div class="tname"><code>chrc:recordBasis</code> <span class="kind">owl:DatatypeProperty</span></div></div>
+<div class="term" id="intendedPurpose"><div class="tname"><code>chrc:intendedPurpose</code> <span class="kind">owl:DatatypeProperty</span></div></div>
+<div class="term" id="limitations"><div class="tname"><code>chrc:limitations</code> <span class="kind">owl:DatatypeProperty</span></div></div>
+<div class="term" id="version"><div class="tname"><code>chrc:version</code> <span class="kind">owl:DatatypeProperty</span></div></div>
+<div class="term" id="relatedPublications"><div class="tname"><code>chrc:relatedPublications</code> <span class="kind">owl:DatatypeProperty</span></div></div>
+<div class="term" id="modality"><div class="tname"><code>chrc:modality</code> <span class="kind">owl:DatatypeProperty</span></div></div>
+<div class="term" id="representationForm"><div class="tname"><code>chrc:representationForm</code> <span class="kind">owl:DatatypeProperty</span></div></div>
+<div class="term" id="unitOfObservation"><div class="tname"><code>chrc:unitOfObservation</code> <span class="kind">owl:DatatypeProperty</span></div></div>
+<div class="term" id="measurementUnit"><div class="tname"><code>chrc:measurementUnit</code> <span class="kind">owl:DatatypeProperty</span></div></div>
+<div class="term" id="source"><div class="tname"><code>chrc:source</code> <span class="kind">owl:DatatypeProperty</span></div></div>
+<div class="term" id="perspective"><div class="tname"><code>chrc:perspective</code> <span class="kind">owl:DatatypeProperty</span></div></div>
+</main>
+<footer>
+  Initial machine-readable reference vocabulary accompanying <em>A Data-Centric Perspective on Human–Robot Collaboration in Construction: Taxonomy, Landscape, and Infrastructure</em>. Zenodo DOI: <a href="https://doi.org/10.5281/zenodo.22125779">10.5281/zenodo.22125779</a>.
+</footer>
+</body>
+</html>

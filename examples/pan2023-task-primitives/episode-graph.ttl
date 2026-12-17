@@ -3,20 +3,22 @@
 @prefix ex:   <https://hzhengrd.github.io/CHRC/examples/pan2023-task-primitives/> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
+# Illustrative episode graph reconstructed from published documentation (not a
+# published record); local identifiers are illustrative placeholders.
 # A task-focused resource: the episode records a single worker's activity
 # against a four-level task hierarchy, without a robot stream or relations.
 
-ex:episode-1 a chrc:CollaborativeEpisode, prov:Entity ;
+ex:episode-1 a chrc:CollaborativeEpisode, prov:Activity ;
     chrc:episodeId "pan2023-EP01" ;
     chrc:focalTask ex:scaffolding-task ;
-    chrc:environmentConfig ex:scaffolding-site .
+    chrc:environmentConfig ex:scaffolding-site ;
+    prov:wasAssociatedWith ex:worker-1 ;
+    prov:wasDerivedFrom <https://doi.org/10.1061/9780784485224.081> .
 
 ex:worker-1 a chrc:Human, prov:Agent ;
-    chrc:role "notReported" ;
-    prov:wasAssociatedWith ex:episode-1 .
+    chrc:role "notReported" .
 
 ex:scaffolding-task a chrc:Task, prov:Entity ;
-    chrc:specification ex:scaffolding-goal ;
     chrc:structure ex:task-hierarchy .
 
 ex:scaffolding-site a chrc:Environment, prov:Entity .

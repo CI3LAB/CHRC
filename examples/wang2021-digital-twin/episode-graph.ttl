@@ -3,20 +3,23 @@
 @prefix ex:   <https://hzhengrd.github.io/CHRC/examples/wang2021-digital-twin/> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
-ex:episode-1 a chrc:CollaborativeEpisode, prov:Entity ;
+# Illustrative episode graph reconstructed from published documentation (not a
+# published record); timestamps and local identifiers are illustrative placeholders.
+
+ex:episode-1 a chrc:CollaborativeEpisode, prov:Activity ;
     chrc:episodeId "wang2021-EP01" ;
     chrc:focalTask ex:drywall-installation ;
     chrc:environmentConfig ex:workspace-A ;
+    prov:wasAssociatedWith ex:worker-1, ex:robot-1 ;
+    prov:wasDerivedFrom <https://doi.org/10.1061/(ASCE)CP.1943-5487.0000988> ;
     prov:startedAtTime "2021-06-01T09:00:00Z"^^xsd:dateTime ;
     prov:endedAtTime   "2021-06-01T09:12:00Z"^^xsd:dateTime .
 
 ex:worker-1 a chrc:Human, prov:Agent ;
-    chrc:role "installer" ;
-    prov:wasAssociatedWith ex:episode-1 .
+    chrc:role "installer" .
 
 ex:robot-1 a chrc:Robot, prov:Agent ;
-    chrc:embodiment "collaborative manipulator" ;
-    prov:wasAssociatedWith ex:episode-1 .
+    chrc:embodiment "collaborative manipulator" .
 
 ex:drywall-installation a chrc:Task, prov:Entity ;
     chrc:specification ex:target-panel-pose ;

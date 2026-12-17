@@ -3,24 +3,26 @@
 @prefix ex:   <https://hzhengrd.github.io/CHRC/examples/rossini2026-concert/> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
+# Illustrative episode graph reconstructed from published documentation (not a
+# published record); local identifiers are illustrative placeholders.
 # A robot-rich resource: module descriptions, meshes, and task demonstrations of
-# a modular construction robot, with a human operator in a supporting role.
+# a modular construction robot, with a human operator commanding the robot.
 # Relations are typed here by the framework; the source resource does not type
 # them explicitly.
 
-ex:episode-1 a chrc:CollaborativeEpisode, prov:Entity ;
+ex:episode-1 a chrc:CollaborativeEpisode, prov:Activity ;
     chrc:episodeId "rossini2026-EP01" ;
     chrc:focalTask ex:sanding-task ;
-    chrc:environmentConfig ex:construction-site .
+    chrc:environmentConfig ex:construction-site ;
+    prov:wasAssociatedWith ex:operator-1, ex:robot-1 ;
+    prov:wasDerivedFrom <https://doi.org/10.1002/rob.70092> .
 
 # Participants
 ex:operator-1 a chrc:Human, prov:Agent ;
-    chrc:role "operator (leads and commands the robot)" ;
-    prov:wasAssociatedWith ex:episode-1 .
+    chrc:role "operator (leads and commands the robot)" .
 
 ex:robot-1 a chrc:Robot, prov:Agent ;
-    chrc:embodiment "modular reconfigurable manipulator" ;
-    prov:wasAssociatedWith ex:episode-1 .
+    chrc:embodiment "modular reconfigurable manipulator" .
 
 # Task and work object
 ex:sanding-task a chrc:Task, prov:Entity ;

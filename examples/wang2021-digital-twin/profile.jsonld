@@ -3,10 +3,12 @@
     "@vocab": "https://hzhengrd.github.io/CHRC/vocab/chrc#",
     "schema": "http://schema.org/",
     "id": "@id",
+    "type": "@type",
     "name": "schema:name",
     "creators": "schema:creator"
   },
   "id": "https://hzhengrd.github.io/CHRC/examples/wang2021-digital-twin/profile",
+  "type": "ResourceProfile",
   "name": "Process-level digital twin for drywall panel installation (HRC)",
   "creators": [
     { "name": "Wang et al.", "role": "authors and data custodians" }
@@ -46,7 +48,7 @@
     }
   },
   "crossReferentRelations": [
-    "commands", "executes", "actsOn", "constrainedBy"
+    "commands", "actsOn", "constrainedBy"
   ],
   "scale": {
     "participants": 20,

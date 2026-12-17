@@ -3,17 +3,20 @@
 @prefix ex:   <https://hzhengrd.github.io/CHRC/examples/wang2023-gaze-aware/> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
+# Illustrative episode graph reconstructed from published documentation (not a
+# published record); local identifiers are illustrative placeholders.
 # A human-focused resource: the episode records a worker's gaze and hand
 # gestures for construction commands, without a documented robot stream.
 
-ex:episode-1 a chrc:CollaborativeEpisode, prov:Entity ;
+ex:episode-1 a chrc:CollaborativeEpisode, prov:Activity ;
     chrc:episodeId "wang2023gaze-EP01" ;
     chrc:focalTask ex:construction-command-task ;
-    chrc:environmentConfig ex:lab-mockup .
+    chrc:environmentConfig ex:lab-mockup ;
+    prov:wasAssociatedWith ex:worker-1 ;
+    prov:wasDerivedFrom <https://doi.org/10.1016/j.engappai.2023.106179> .
 
 ex:worker-1 a chrc:Human, prov:Agent ;
-    chrc:role "operator" ;
-    prov:wasAssociatedWith ex:episode-1 .
+    chrc:role "operator" .
 
 ex:construction-command-task a chrc:Task, prov:Entity .
 

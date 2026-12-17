@@ -10,7 +10,7 @@
 
 # ---- Classes ---------------------------------------------------------------
 
-chrc:CollaborativeEpisode a rdfs:Class, owl:Class ;
+chrc:CollaborativeEpisode a rdfs:Class, owl:Class ; rdfs:subClassOf prov:Activity ;
   rdfs:label "Collaborative episode" ;
   rdfs:comment "A temporally bounded segment of construction work with specified human and robot participants, a focal task, and an environmental context." .
 
@@ -30,6 +30,10 @@ chrc:Observation a rdfs:Class, owl:Class ;
 chrc:ResourceProfile a rdfs:Class, owl:Class ;
   rdfs:label "Resource profile" ;
   rdfs:comment "A machine-readable description of a CHRC data resource: identity, H/R/T/E coverage, scale, instantiation, provenance, and access." .
+
+chrc:BenchmarkContract a rdfs:Class, owl:Class ;
+  rdfs:label "Benchmark contract" ;
+  rdfs:comment "A machine-readable evaluation specification defining eligible resources, held-out H/R/T/E conditions, inputs, outputs, and task and interaction metrics." .
 
 # Relation types (reified, PROV-style activities).
 # The relation vocabulary is open, not exhaustive: chrc:Relation is the extension

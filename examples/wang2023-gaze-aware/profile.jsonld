@@ -3,10 +3,12 @@
     "@vocab": "https://hzhengrd.github.io/CHRC/vocab/chrc#",
     "schema": "http://schema.org/",
     "id": "@id",
+    "type": "@type",
     "name": "schema:name",
     "creators": "schema:creator"
   },
   "id": "https://hzhengrd.github.io/CHRC/examples/wang2023-gaze-aware/profile",
+  "type": "ResourceProfile",
   "name": "Gaze-aware hand-gesture recognition for intelligent construction",
   "creators": [
     { "name": "Wang et al.", "role": "authors" }
@@ -60,14 +62,26 @@
   },
   "instantiation": [
     {
-      "category": "human.action",
-      "modality": "gaze tracking; hand gesture",
-      "representationForm": "time series; class label",
+      "category": "human.physicalState",
+      "modality": "gaze tracking",
+      "representationForm": "time series",
       "unitOfObservation": "gesture segment",
       "measurementUnit": "notReported",
-      "source": "eye tracker; camera",
+      "source": "eye tracker",
       "perspective": "egocentric / body-worn",
-      "encodingMethod": "system-logged; manually annotated",
+      "encodingMethod": "system-logged",
+      "spatialReference": "notReported",
+      "temporalReference": "notReported"
+    },
+    {
+      "category": "human.action",
+      "modality": "hand gesture",
+      "representationForm": "class label",
+      "unitOfObservation": "gesture segment",
+      "measurementUnit": "notReported",
+      "source": "camera",
+      "perspective": "egocentric / body-worn",
+      "encodingMethod": "manually annotated",
       "spatialReference": "notReported",
       "temporalReference": "notReported"
     }
