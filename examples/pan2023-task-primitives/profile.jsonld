@@ -32,7 +32,7 @@
       "intent": "notReported"
     },
     "task": {
-      "specification": "captured",
+      "specification": "notReported",
       "structure": "captured",
       "allocation": "notReported",
       "workObjectState": "notReported",
@@ -41,7 +41,7 @@
     "environment": {
       "geometricStructure": "notReported",
       "semanticContent": "notReported",
-      "operatingConditions": "notReported"
+      "operatingConditions": "captured"
     }
   },
   "crossReferentRelations": [],

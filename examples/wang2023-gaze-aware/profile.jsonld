@@ -41,7 +41,7 @@
     "environment": {
       "geometricStructure": "notReported",
       "semanticContent": "notReported",
-      "operatingConditions": "notReported"
+      "operatingConditions": "captured"
     }
   },
   "crossReferentRelations": [
