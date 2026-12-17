@@ -1,0 +1,19 @@
+resource_id,short_label,field,previous_consensus,revised_consensus,basis
+RES-CON-0010-01,Rossini2026,H_intent,captured,notReported,the operator gives vocal commands and selects goals in the interface; these are commands and are coded as human action
+RES-CON-0018-01,Wang2026,H_intent,captured,notReported,the operator controls the robot through gesture commands in mixed reality; these are commands and are coded as human action
+RES-CON-0039-01,Hwang2025,H_action,notReported,captured,"images are labelled by handover step, including the gesture that signals the start"
+RES-CON-0039-01,Hwang2025,H_internalState,captured,notReported,no physiological or self-report measure is documented
+RES-CON-0039-01,Hwang2025,H_physicalState,notReported,captured,bounding boxes of the hand and palm of the worker are labelled
+RES-CON-0102-01,Wang2024,H_intent,captured,notReported,hand gestures are recognised as commands with visual context; no goal or target of the worker is inferred
+RES-CON-0112-01,Cai2024,H_capabilityAndRole,notReported,captured,one participant acts as the assistant and one as the assembler
+RES-CON-0112-01,Cai2024,H_intent,notReported,captured,the next action and object of interest are predicted and reported as the intention of the worker; same task set as RES-CON-0129-01
+RES-CON-0112-01,Cai2024,H_internalState,captured,notReported,no internal-state measure is documented
+RES-CON-0112-01,Cai2024,T_workObjectState,notReported,captured,the objects handled in each frame are annotated
+RES-CON-0125-01,Park2024,H_intent,notReported,captured,the instruction datasets are labelled with intent classes
+RES-CON-0129-01,Cai2024,H_action,notReported,captured,action classes are annotated and predicted
+RES-CON-0147-01,Yoon2023,H_intent,notReported,captured,the target position the worker refers to is estimated from a deictic gesture; same approach as RES-CON-0126-01
+RES-CON-0171-01,Wang2022,H_intent,notReported,captured,the machine the worker means to address is inferred from gaze; same framework as RES-CON-0150-01
+RES-CON-0172-01,Liu2022,H_physicalState,notReported,captured,960 images of four subjects are annotated with 24 body keypoints
+RES-CON-0178-01,Yoon2021,H_intent,notReported,captured,the region the worker refers to is estimated from a deictic gesture; same approach as RES-CON-0126-01
+RES-CON-0186-01,Wang2021,H_intent,captured,notReported,the user sends task objectives and commands through the VR interface; these are commands and are coded as human action
+RES-CON-0190-01,Jin2021,H_intent,notReported,captured,the subgoal the operator is seeking is predicted and reported as operator intent

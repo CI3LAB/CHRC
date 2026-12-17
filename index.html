@@ -168,11 +168,12 @@
 <header>
   <h1>CHRC Data Infrastructure</h1>
   <p class="sub">Public, machine-readable assets accompanying the manuscript
-  <em>A Data-Centric Perspective on Construction Human–Robot Collaboration: Taxonomy, Landscape, and Infrastructure</em>.</p>
+  <em>A Data-Centric Perspective on Human–Robot Collaboration in Construction: Taxonomy, Landscape, and Infrastructure</em>.</p>
   <div class="links">
     <a href="vocab/chrc.ttl">Vocabulary (Turtle)</a>
     <a href="schemas/resource-profile.schema.json">JSON Schema</a>
     <a href="schemas/episode-graph.shacl.ttl">SHACL shapes</a>
+    <a href="examples/rossini2026-concert/benchmark-contract.jsonld">Benchmark contract</a>
     <a href="review/resources-coding.csv">Coding table</a>
     <a href="https://github.com/hzhengrd/CHRC">GitHub repository</a>
   </div>
@@ -232,19 +233,24 @@
   </section>
 
   <section id="review">
-    <h2>Systematic-review data</h2>
+    <h2>Systematic-review data &amp; scripts</h2>
     <div class="grid">
       <div class="box">
-        <h3>Coding</h3>
+        <h3>Coding &amp; verification</h3>
         <ul>
-          <li><a href="review/resources-coding.csv"><code>resources-coding.csv</code></a> — 170 consolidated resources, coded across the 17 categories and 9 properties</li>
+          <li><a href="review/resources-coding.csv"><code>resources-coding.csv</code></a> — 170 consolidated resources, consensus coded across 17 categories and 9 properties</li>
+          <li><code>independent-coding-coder1..4.csv</code> — four pre-consensus coder tables (<a href="review/independent-coding-coder1.csv">1</a>, <a href="review/independent-coding-coder2.csv">2</a>, <a href="review/independent-coding-coder3.csv">3</a>, <a href="review/independent-coding-coder4.csv">4</a>)</li>
           <li><a href="review/codebook.md"><code>codebook.md</code></a> — coding protocol and value vocabulary</li>
+          <li><a href="review/intent-basis.csv"><code>intent-basis.csv</code></a> &amp; <a href="review/revision-changes.csv"><code>revision-changes.csv</code></a> — human-intent evidence basis and boundary-rule updates</li>
         </ul>
       </div>
       <div class="box">
-        <h3>Study selection</h3>
+        <h3>Selection &amp; analysis</h3>
         <ul>
+          <li><a href="review/screening-log.csv"><code>screening-log.csv</code></a> — 1,018 unique records with screening outcomes and term flags</li>
           <li><a href="review/excluded-studies.csv"><code>excluded-studies.csv</code></a> — 35 full texts excluded at assessment, with reasons</li>
+          <li><a href="review/analysis/agreement_by_field.csv"><code>agreement_by_field.csv</code></a> — per-field Fleiss' &kappa; and agreement summary</li>
+          <li>Scripts: <a href="review/analysis/analysis.py"><code>analysis.py</code></a>, <a href="review/analysis/category_use.py"><code>category_use.py</code></a>, <a href="review/analysis/search_terms.py"><code>search_terms.py</code></a>, <a href="review/analysis/make_figures.py"><code>make_figures.py</code></a></li>
         </ul>
       </div>
     </div>
@@ -253,8 +259,8 @@
 </main>
 
 <footer>
-  <p>Reference implementation accompanying the manuscript — not a production system.</p>
-  <p>Namespace prefix: <code>https://hzhengrd.github.io/CHRC/vocab/chrc#</code> &nbsp;·&nbsp; Cite via the GitHub repository (Zenodo DOI pending).</p>
+  <p>Initial machine-readable reference artifacts accompanying the manuscript — not an implemented software system.</p>
+  <p>Namespace prefix: <code>https://hzhengrd.github.io/CHRC/vocab/chrc#</code> &nbsp;·&nbsp; Zenodo DOI: <a href="https://doi.org/10.5281/zenodo.22125779">10.5281/zenodo.22125779</a>.</p>
 </footer>
 
 <script>
@@ -264,11 +270,11 @@ const EXAMPLES = [
   {
     id: 'wang2021-digital-twin',
     name: 'Process-level digital twin',
-    setting: 'Drywall installation · laboratory mock-up',
+    setting: 'Drywall panel installation · setting not reported',
     character: 'Integrated',
     access: 'on-request',
     coverage: {
-      Human:      { 'capability & role': 'captured', 'physical state': 'captured', 'action': 'captured', 'intent': 'captured', 'internal state': 'captured' },
+      Human:      { 'capability & role': 'captured', 'physical state': 'captured', 'action': 'captured', 'intent': 'notReported', 'internal state': 'notReported' },
       Robot:      { 'capability & config': 'captured', 'physical state': 'captured', 'action': 'captured', 'intent': 'captured' },
       Task:       { 'specification': 'captured', 'structure': 'captured', 'allocation': 'captured', 'work-object state': 'captured', 'execution': 'captured' },
       Environment:{ 'geometric structure': 'captured', 'semantic content': 'captured', 'operating conditions': 'notReported' }
@@ -290,12 +296,12 @@ const EXAMPLES = [
   {
     id: 'pan2023-task-primitives',
     name: 'Multi-granularity task-primitive learning',
-    setting: 'Scaffolding videos',
+    setting: 'Scaffolding videos · setting not reported',
     character: 'Task-deep',
     access: 'metadata-only',
     coverage: {
       Human:      { 'capability & role': 'notReported', 'physical state': 'notReported', 'action': 'captured', 'intent': 'notReported', 'internal state': 'notReported' },
-      Robot:      { 'capability & config': 'notCaptured', 'physical state': 'notReported', 'action': 'notReported', 'intent': 'notReported' },
+      Robot:      { 'capability & config': 'notReported', 'physical state': 'notReported', 'action': 'notReported', 'intent': 'notReported' },
       Task:       { 'specification': 'captured', 'structure': 'captured', 'allocation': 'notReported', 'work-object state': 'notReported', 'execution': 'captured' },
       Environment:{ 'geometric structure': 'notReported', 'semantic content': 'notReported', 'operating conditions': 'notReported' }
     }
@@ -307,7 +313,7 @@ const EXAMPLES = [
     character: 'Robot-deep',
     access: 'open',
     coverage: {
-      Human:      { 'capability & role': 'captured', 'physical state': 'notReported', 'action': 'captured', 'intent': 'captured', 'internal state': 'notReported' },
+      Human:      { 'capability & role': 'captured', 'physical state': 'notReported', 'action': 'captured', 'intent': 'notReported', 'internal state': 'notReported' },
       Robot:      { 'capability & config': 'captured', 'physical state': 'captured', 'action': 'captured', 'intent': 'captured' },
       Task:       { 'specification': 'captured', 'structure': 'captured', 'allocation': 'captured', 'work-object state': 'captured', 'execution': 'captured' },
       Environment:{ 'geometric structure': 'captured', 'semantic content': 'captured', 'operating conditions': 'notReported' }

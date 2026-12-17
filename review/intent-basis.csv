@@ -1,0 +1,24 @@
+resource_id,short_label,form
+RES-CON-0001-01,Chen2026,inferred
+RES-CON-0002-01,Zhang2026,inferred
+RES-CON-0015-01,Su2026,inferred
+RES-CON-0072-01,Pan2025,inferred
+RES-CON-0078-01,Tian2025,elicited or annotated
+RES-CON-0080-01,Chenchu2025,inferred
+RES-CON-0085-01,Jayasuriya2024,inferred
+RES-CON-0091-01,Tian2024,elicited or annotated
+RES-CON-0112-01,Cai2024,inferred
+RES-CON-0113-01,Liang2024,inferred
+RES-CON-0120-01,Li2024,inferred
+RES-CON-0122-01,Liu2024,inferred
+RES-CON-0125-01,Park2024,elicited or annotated
+RES-CON-0126-01,Yoon2024,inferred
+RES-CON-0127-01,Pan2024,inferred
+RES-CON-0128-01,Shah2024,inferred
+RES-CON-0129-01,Cai2024,inferred
+RES-CON-0147-01,Yoon2023,inferred
+RES-CON-0150-01,Wang2023,inferred
+RES-CON-0171-01,Wang2022,inferred
+RES-CON-0178-01,Yoon2021,inferred
+RES-CON-0190-01,Jin2021,inferred
+RES-SHARED-HAND-MOTION,Zhou2022;Zhou2022,inferred

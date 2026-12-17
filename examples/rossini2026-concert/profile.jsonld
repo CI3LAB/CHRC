@@ -16,13 +16,13 @@
   ],
   "recordBasis": "episode",
   "intendedPurpose": "A modular reconfigurable robot platform for construction tasks; the resource documents the robot's module descriptions, meshes, and task demonstrations.",
-  "limitations": "Human bodily state (pose/motion) and internal state (workload/trust) are not documented, though human role, action, and command intent are represented.",
+  "limitations": "Human bodily state (pose/motion) and internal state (workload/trust) are not documented; human role and action (including operator commands) are represented, whereas typed human-robot relations and human intent are not reported.",
   "hrteCoverage": {
     "human": {
       "capabilityAndRole": "captured",
       "physicalState": "notReported",
       "action": "captured",
-      "intent": "captured",
+      "intent": "notReported",
       "internalState": "notReported"
     },
     "robot": {

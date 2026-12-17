@@ -1,0 +1,39 @@
+{
+  "@context": { "@vocab": "https://hzhengrd.github.io/CHRC/vocab/chrc#" },
+  "id": "https://hzhengrd.github.io/CHRC/examples/concert-transport-contract",
+  "type": "BenchmarkContract",
+  "name": "Collaborative transportation with obstacle avoidance",
+  "version": "1.0",
+  "targetCapability": "Transferable performance of a human-robot team co-transporting a construction component while avoiding obstacles",
+
+  "eligibleResources": {
+    "requiredCoverage": {
+      "human": ["action", "intent"],
+      "robot": ["capabilityAndConfiguration", "physicalState", "action", "intent"],
+      "task": ["specification", "structure", "allocation", "workObjectState", "execution"],
+      "environment": ["geometricStructure", "semanticContent"]
+    },
+    "robotEmbodiment": "modular reconfigurable manipulator with a load-bearing end-effector"
+  },
+
+  "split": {
+    "unit": "participant",
+    "heldOut": ["human.participant", "environment.configuration"],
+    "rule": "For human transfer, hold out entire participants. For environment transfer, hold out entire obstacle layouts or sites."
+  },
+
+  "inputs": ["robot trajectory", "contact force or torque", "work-object pose", "environment point cloud", "human action and command labels"],
+
+  "outputs": {
+    "taskMetrics": ["transport success", "collision count", "completion time"],
+    "interactionMetrics": ["coordination fluency", "subjective workload (NASA-TLX)", "physical ergonomic exposure", "safety margin (minimum obstacle clearance)"]
+  },
+
+  "grounding": {
+    "source": "CONCERT modular robot (Rossini et al. 2026, J. Field Robotics 43(3):1332-1362)",
+    "publicFiles": ["robot module descriptions", "3D meshes (no empirical episode inputs)"],
+    "documentedInPublication": ["drilling, sanding, spraying, and collaborative-transportation demonstrations", "robot trajectory, work-object handling, and LIDAR/sonar workspace mapping"],
+    "missingForExecution": ["all required empirical episode inputs in the public repository", "human action and command labels", "participant identifiers", "interaction metrics", "typed human-robot relations"],
+    "consequence": "None of the required empirical inputs are available in the public CONCERT repository, and human-side observations and participant-level splits are not documented in the publication. The contract serves as an illustrative specification that makes these gaps explicit rather than an executable benchmark."
+  }
+}

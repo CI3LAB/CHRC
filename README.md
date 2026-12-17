@@ -14,8 +14,8 @@ Public, machine-readable assets accompanying the manuscript:
 |-----------|---------------|
 | `vocab/` | The CHRC vocabulary (`chrc.ttl`) and the JSON-LD `@context` (`context.jsonld`). |
 | `schemas/` | `resource-profile.schema.json` (JSON Schema for the resource profile) and `episode-graph.shacl.ttl` (SHACL shapes for the collaborative-episode graph). |
-| `examples/` | Worked examples: a resource profile (JSON-LD) and a collaborative-episode graph (RDF/Turtle) for four published resources. |
-| `review/` | The systematic-review coding data: codebook, per-resource coding table, and the PRISMA exclusion list. |
+| `examples/` | Worked examples for four published resources: resource profiles (JSON-LD), collaborative-episode graphs (RDF/Turtle), and an illustrative benchmark contract (`examples/rossini2026-concert/benchmark-contract.jsonld`). |
+| `review/` | Systematic-review records: `codebook.md`, consensus coding table (`resources-coding.csv`), four independent pre-consensus coding tables (`independent-coding-coder1.csv`–`4.csv`), `screening-log.csv`, `excluded-studies.csv`, `intent-basis.csv`, `revision-changes.csv`, and reproducible analysis/plotting scripts in `review/analysis/`. |
 
 ## Namespace
 
@@ -25,7 +25,7 @@ Public, machine-readable assets accompanying the manuscript:
 
 ## Status
 
-These files are **reference implementations** accompanying the manuscript. They are offered as guidance for a future implementation, not as a finished production system.
+These files are **initial machine-readable reference artifacts** accompanying the manuscript. They provide a concrete specification and reproducible review record rather than an implemented software system, and have not been empirically validated on independent multi-site datasets.
 
 ## License
 
@@ -35,4 +35,4 @@ Unless otherwise noted, the assets in this repository are released under the [Cr
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22125779.svg)](https://doi.org/10.5281/zenodo.22125779)
 
-Cite as: *TBD (placeholder — final citation to be added once the Zenodo record title is confirmed)* — DOI: [10.5281/zenodo.22125779](https://doi.org/10.5281/zenodo.22125779).
+Zheng, H., Li, X., Xue, J., Zhang, N., & Wei, Y. (2026). *Human–Robot Collaboration in Construction (CHRC): Vocabulary, Schemas, Worked Examples, and Systematic-Review Assets*. Zenodo. DOI: [10.5281/zenodo.22125779](https://doi.org/10.5281/zenodo.22125779).

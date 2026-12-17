@@ -8,11 +8,9 @@ The coding distinguishes **information coverage** (the 17 H/R/T/E categories) fr
 
 ## Coding procedure and release status
 
-Each resource was independently coded by four of the five authors against the shared operational definitions and boundary rules in this codebook. The independent coding covered the 17 H/R/T/E categories, the nine data-instantiation properties, resource scale and context, access status, record basis, and cross-referent relations. The four coders then compared their decisions, reviewed the supporting full-text evidence, and resolved disagreements through discussion until consensus. The public table contains only these final consensus decisions.
+Each resource was independently coded by four of the five authors against the shared operational definitions and boundary rules in this codebook. The independent coding covered the 17 H/R/T/E categories and the nine data-instantiation properties (archived alongside resource identifiers and basic context fields in `independent-coding-coder1.csv` through `independent-coding-coder4.csv`). The four coders then compared their decisions, reviewed the supporting full-text evidence, and resolved disagreements through discussion until consensus; resource scale, metadata, `access_status`, `record_basis`, `origin`, and verified `cross_referent_relations` were compiled and checked in the consolidated consensus table (`resources-coding.csv`). The public table `resources-coding.csv` contains these final consensus decisions, whereas the four coder-level files preserve the original pre-consensus independent judgments.
 
-Inter-coder agreement was high: Fleiss' κ = 0.79 for the 17 information categories (90.1% pairwise agreement) and κ = 0.94 for the nine data-instantiation properties (97.6% pairwise agreement). The residual disagreements concentrated in the intent-versus-action and specification-versus-execution distinctions, which the illustrative edge cases below document. The four independent coder-level coding files are published alongside this codebook as `independent-coding-coder1.csv` through `independent-coding-coder4.csv`.
-
-Computational tools were used to assemble records and to help locate candidate passages in the full texts. They did not determine the released codes. A value was retained only after manual examination of the source evidence by the authors and completion of the consensus procedure. No machine-generated candidate or unaudited relation code remains in this release.
+Inter-coder agreement was substantial overall: Fleiss' κ = 0.79 for the 17 information categories (90.1% pairwise agreement) and κ = 0.94 for the nine data-instantiation properties (97.6% pairwise agreement). The residual disagreements concentrated in the intent-versus-action and specification-versus-execution distinctions, which the illustrative edge cases below document. Subsequent consensus verification of the command-versus-intent boundary rule (18 code updates across 13 resources) is logged in `revision-changes.csv`, and the basis of each `H_intent` record (20 inferred and 3 elicited or annotated) is documented in `intent-basis.csv`.
 
 ## Value vocabulary
 
@@ -53,7 +51,7 @@ Computational tools were used to assemble records and to help locate candidate p
 - `environment_configurations`: distinct sites, rooms, workcell layouts, or simulation scenes. A new trial in an unchanged configuration is not a new configuration. Variation in camera number, camera placement, or another sensor arrangement alone is retained as collection metadata and does not create a new environmental configuration.
 - `sessions_or_trials`: the reported count of sessions, runs, trials, rounds, or episodes. The count is retained without converting among these experimental units.
 - `duration`: reported duration with its original unit. Units are not converted or combined.
-- `access_status`: strongest verified access statement associated with the resource. `open public` means public files were verifiably accessible; it does not by itself establish that every underlying experimental record was released.
+- `access_status`: strongest verified access statement associated with the resource. `open public` means files were directly accessible through a link in the publication; it does not by itself establish that every underlying experimental record was released.
 
 ## Human categories
 
@@ -71,7 +69,7 @@ Computational tools were used to assemble records and to help locate candidate p
 
 ### H_intent
 
-**Operational definition:** forward-looking human goal, plan, request, preference, need, or intended next operation. **Boundary cases:** an observed action is not intent unless the source reports, labels, elicits, or infers a forward-looking state.
+**Operational definition:** forward-looking human goal, plan, preference, need, or intended next operation, held by the human agent and distinct from observable cues or partner-directed commands. **Boundary cases:** a command addressed to the robot is coded as a communicative action under `H_action`; `H_intent` is coded only where the publication documents an elicited or annotated goal or preference, or an inferred estimate from behavior. An observed action is not intent unless the source reports, labels, elicits, or infers a forward-looking state.
 
 ### H_internalState
 
@@ -99,11 +97,11 @@ Computational tools were used to assemble records and to help locate candidate p
 
 ### T_specification
 
-**Operational definition:** task goal, requirements, success criteria, tolerances, quality or safety constraints, and relevant design or project specifications. **Boundary cases:** a task name alone is insufficient when no goal or criterion is represented in the resource.
+**Operational definition:** task goal, requirements, success criteria, tolerances, quality or safety constraints, and relevant design or project specifications. **Boundary cases:** a task name alone is insufficient when no goal or criterion is represented in the resource; `T_specification` defines what the work must achieve prior to execution, independent of operation ordering (`T_structure`) or participant assignment (`T_allocation`).
 
 ### T_structure
 
-**Operational definition:** decomposition into operations, sequencing, precedence, preconditions, effects, alternatives, or dependencies. **Boundary cases:** repeated trials do not constitute task structure; a flat activity label is not a decomposition.
+**Operational definition:** decomposition into operations, sequencing, precedence, preconditions, effects, alternatives, or dependencies. **Boundary cases:** repeated trials do not constitute task structure; a flat activity label is not a decomposition; `T_structure` captures intended organization prior to execution, whereas actual run-time progress belongs to `T_execution`.
 
 ### T_allocation
 
@@ -111,7 +109,7 @@ Computational tools were used to assemble records and to help locate candidate p
 
 ### T_workObjectState
 
-**Operational definition:** identity, pose, geometry, properties, availability, completion, or quality state of materials, components, tools, temporary works, or work products directly involved in the focal task. **Boundary cases:** surrounding objects that do not form part of the focal work belong to E_semanticContent or E_geometricStructure.
+**Operational definition:** identity, pose, geometry, properties, availability, completion, or quality state of materials, components, tools, temporary works, or work products directly involved in the focal task. **Boundary cases:** surrounding objects that do not form part of the focal work belong to E_semanticContent or E_geometricStructure. Role is defined relative to the focal task of the episode rather than a single operational moment: a tool, fixture, or component involved in the focal task remains `T_workObjectState` throughout the episode even when temporarily idle or set aside.
 
 ### T_execution
 
@@ -143,11 +141,11 @@ Computational tools were used to assemble records and to help locate candidate p
 
 ### I_unitOfObservation
 
-**Operational definition:** basic analytical record, such as frame, event, action segment, object instance, operation, episode, trial, participant, shift, work zone, or project phase. **Boundary cases:** measurement units such as seconds or metres belong to I_measurementUnit.
+**Operational definition:** basic analytical record, such as frame, event, action segment, object instance, operation, episode, trial, participant, shift, work zone, or project phase. **Boundary cases:** measurement units such as seconds or meters belong to I_measurementUnit.
 
 ### I_measurementUnit
 
-**Operational definition:** numeric unit or scale, including metres, millimetres, degrees, radians, seconds, frames, normalized coordinates, force, torque, confidence score, or ordinal rating. **Boundary cases:** a sampling rate does not by itself define the observation unit.
+**Operational definition:** numeric unit or scale, including meters, millimeters, degrees, radians, seconds, frames, normalized coordinates, force, torque, confidence score, or ordinal rating. **Boundary cases:** a sampling rate does not by itself define the observation unit.
 
 ### I_source
 
@@ -175,8 +173,10 @@ The boundary cases above state the rule; the worked examples below show how the 
 
 ### H_intent vs H_action
 
-- **Scenario.** A publication shows a worker reaching toward a wall panel and states that the worker intends to install it.
+- **Scenario (observed action vs. stated goal).** A publication shows a worker reaching toward a wall panel and states that the worker intends to install it.
 - **Resolution.** The reaching is observed behavior and is coded `captured` under `H_action`; the stated intention is a forward-looking state and is coded `captured` under `H_intent`. If the publication shows the reaching but never reports a goal or plan, `H_intent` is `notReported`.
+- **Scenario (operator command).** A worker issues a voice command, hand gesture, or interface input instructing the robot to pick up a component, and the paper labels the input as a command without reporting an elicited goal or inferred intent estimate.
+- **Resolution.** The partner-directed command is a communicative action and is coded `captured` under `H_action`, with `H_intent` coded `notReported`. `H_intent` is coded `captured` only where the publication documents an elicited or annotated goal or preference, or an inferred intent estimate from behavior.
 
 ### T_workObjectState vs E_geometricStructure / E_semanticContent
 
@@ -210,7 +210,7 @@ The boundary cases above state the rule; the worked examples below show how the 
 
 ## Cross-referent relations
 
-`cross_referent_relations` lists relations connecting two or more H/R/T/E referents that were established from the full-text evidence and coded through the same independent four-author review and consensus procedure used for the other resource fields. Controlled labels used in this release are `communication`, `handover/contact`, `proximity`, `coordination/synchronization`, `shared attention/awareness`, `directed psychological relation`, `collision/safety`, and `task allocation/authority`. Multiple relations are semicolon-separated. `notReported` means that the reviewed publication did not document a qualifying relation under this protocol; it is not evidence that the collaboration itself lacked relations.
+`cross_referent_relations` lists relations connecting two or more H/R/T/E referents. Candidate relation links were first proposed by an evidence-matching pass and then verified and corrected by the authors through consensus; because relations were not coded independently across coders, no inter-coder agreement statistic is reported for them. Controlled labels used in this release are `communication`, `handover/contact`, `proximity`, `coordination/synchronization`, `shared attention/awareness`, `directed psychological relation`, `collision/safety`, and `task allocation/authority`. Multiple relations are semicolon-separated. `notReported` means that the reviewed publication did not document a qualifying relation under this protocol; it is not evidence that the collaboration itself lacked relations.
 
 ## Missingness and interpretation
 

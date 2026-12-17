@@ -23,7 +23,7 @@
       "capabilityAndRole": "captured",
       "physicalState": "captured",
       "action": "captured",
-      "intent": "captured",
+      "intent": "notReported",
       "internalState": "notReported"
     },
     "robot": {
@@ -73,7 +73,7 @@
       "temporalReference": "timestamp"
     },
     {
-      "category": "human.intent",
+      "category": "human.action",
       "modality": "text (user command)",
       "representationForm": "text label",
       "unitOfObservation": "event",
